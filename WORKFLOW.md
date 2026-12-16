@@ -2,7 +2,7 @@
 
 [Get the starter](README.md) · [Watch the C++ tutorial](https://www.youtube.com/watch?v=ezoixH2YtUQ) · [Copy the WHITEOUT examples](WHITEOUT.md)
 
-Start with [Mac setup](README.md#mac-quick-start) or [Windows setup](README.md#windows-quick-start). Use a coding assistant that can edit files and run local commands. The sample scenes run locally. A separate video model produces the finished film.
+Start with [Mac setup](README.md#mac-quick-start), [Windows setup](README.md#windows-quick-start) or [Linux setup](README.md#linux-quick-start). Use a coding assistant that can edit files and run local commands. The sample scenes run locally. A separate video model produces the finished film.
 
 ## 1. Write the shot list
 
@@ -31,12 +31,12 @@ For a 25-second movie at 24 fps, the rows must add up to **600 frames**. Give a 
 
 [Watch this step at 5:51](https://www.youtube.com/watch?v=ezoixH2YtUQ&t=351s)
 
-Open the extracted folder in your coding assistant. Copy the [starter prompt for Mac and Windows](README.md#direct-your-own-film) and add your approved shot list. Start with the simplest shapes that tell you where to look.
+Open the extracted folder in your coding assistant. Copy the [starter prompt for Mac, Windows and Linux](README.md#direct-your-own-film) and add your approved shot list. Start with the simplest shapes that tell you where to look.
 
 - Watch the MP4 at normal speed with the sound off. Can you follow the action?
 - Check the first, middle and last frames of the important shots. Check both sides of cuts.
 - Change one thing at a time. For example, keep the framing and let the eye turn before the head. A separate red disc makes the direction easy to see.
-- Preview one shot with `python3 mac_guide.py my-film --shot 4` on Mac or `python guide.py my-film --shot 4` on Windows. Substitute your film name and an existing shot number. Re-export the full guide once you like the change.
+- Preview one shot with `python3 mac_guide.py my-film --shot 4` on Mac, `python guide.py my-film --shot 4` on Windows, or `python3 linux_guide.py my-film --shot 4` on Linux. Substitute your film name and an existing shot number. Re-export the full guide once you like the change.
 
 ## 3. Create the look independently
 

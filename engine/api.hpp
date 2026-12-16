@@ -15,9 +15,16 @@ struct Triangle { Float3 a; unsigned color; Float3 b; unsigned group; Float3 c; 
 struct Constants { Float4 origin,forward,horizontal,vertical,sun,low,high; unsigned layer,shadow,pad[2]; };
 static_assert(sizeof(Triangle)==44 && sizeof(Constants)==128, "GPU buffer layout");
 using Sample = int (*)(int,Constants*,const Triangle**);
+#ifdef _WIN32
 #ifdef BUILD_GUIDE
 #define GUIDE_LINK __declspec(dllexport)
 #else
 #define GUIDE_LINK __declspec(dllimport)
+#endif
+#elif defined(__GNUC__) || defined(__clang__)
+// Mac, Linux and other ELF/Mach-O targets link engine and film statically.
+#define GUIDE_LINK __attribute__((visibility("default")))
+#else
+#define GUIDE_LINK
 #endif
 extern "C" GUIDE_LINK int renderGuide(int count,Sample makeFrame);

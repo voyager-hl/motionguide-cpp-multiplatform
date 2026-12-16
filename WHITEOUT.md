@@ -50,7 +50,7 @@ We cut the original twelfth shot to hold the wide view longer. The replacement f
 
 ## 2. Motion guide
 
-**Using the current starter?** Copy the [Mac and Windows prompt](README.md#direct-your-own-film) and add your shot list. The same prompt works on either platform.
+**Using the current starter?** Copy the [Mac, Windows and Linux prompt](README.md#direct-your-own-film) and add your shot list. The same prompt works on any platform.
 
 The original Windows prompt from the walkthrough is below.
 

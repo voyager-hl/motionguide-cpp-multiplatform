@@ -6,7 +6,7 @@
   <a href="WHITEOUT.md">Prompts</a>
 </p>
 
-**C++ Motion Guide** lets you test camera moves and cuts before spending AI video credits. Write a scene with a coding assistant and render a silent **1080p MP4** on [Mac](#mac-quick-start) or [Windows](#windows-quick-start).
+**C++ Motion Guide** lets you test camera moves and cuts before spending AI video credits. Write a scene with a coding assistant and render a silent **1080p MP4** on [Mac](#mac-quick-start), [Windows](#windows-quick-start) or [Linux](#linux-quick-start).
 
 Give the video model your MP4 for timing and stills for the look. [Watch WHITEOUT · 25s](https://www.youtube.com/watch?v=ezoixH2YtUQ&t=821s).
 
@@ -26,13 +26,19 @@ On my Mac, download https://github.com/cth9191/cpp-motion-guide if needed. Run p
 On Windows, download https://github.com/cth9191/cpp-motion-guide if needed. Run python doctor.py, then python guide.py alpine. Ask before installing tools. Open the MP4 and tell me which GPU rendered it.
 ```
 
+**Linux · Arch and CachyOS**
+
+```text
+On Linux, download https://github.com/igormuntoreanu/cpp-motion-guide if needed. Run python3 linux_guide.py --check, then python3 linux_guide.py alpine. Ask before installing tools. Open the MP4 and tell me which renderer and export time the JSON beside it reports.
+```
+
 Already have a shot list? [Skip to the prompt for your own film](#direct-your-own-film).
 
 <a name="run-your-first-scene"></a>
 
 ## Run the demo from a terminal
 
-[Download the ZIP](https://github.com/cth9191/cpp-motion-guide/archive/refs/heads/main.zip), extract it and open the folder containing `guide.py`. Both examples run locally with **no API key, subscription or credits**.
+[Download the ZIP](https://github.com/cth9191/cpp-motion-guide/archive/refs/heads/main.zip), extract it and open the folder containing `guide.py` (or the launcher for your platform). Both examples run locally with **no API key, subscription or credits**.
 
 <a name="mac-conversion-prompt"></a>
 
@@ -64,6 +70,21 @@ python guide.py alpine
 
 Windows draws the frames on a Direct3D 11 GPU. For the original four-second ball test, you can also double-click **Run Starter.cmd**.
 
+<a name="linux-quick-start"></a>
+
+### Linux quick start
+
+**Arch Linux, CachyOS and other distributions** · [Install tools](docs/SETUP.md#linux)
+
+Open a terminal in the extracted folder and run both lines.
+
+```sh
+python3 linux_guide.py --check
+python3 linux_guide.py alpine
+```
+
+Linux builds the portable C++ renderer on the CPU and pipes raw frames to FFmpeg. No GPU SDK is needed. On Arch or CachyOS, install the tools with `sudo pacman -S --needed base-devel clang ffmpeg python`. Look for `CPU (C++ software renderer, 4 workers)` in Terminal. The launcher prefers `clang++`, falls back to `g++`, and honours `CXX`.
+
 ### Play the result
 
 Open **`renders/alpine/alpine-guide.mp4`**. The plane banks above the mountains for five seconds. Add `--pass wire` to the render command to see the geometry. The banner combines those two exports with a title and a moving divider.
@@ -90,6 +111,8 @@ Read README.md, films/starter/film.cpp and engine/scene.hpp. Detect my OS.
 On Mac, check the tools with python3 mac_guide.py --check and use
 python3 mac_guide.py for the commands below. Let it select Metal or CPU.
 On Windows, run python doctor.py and use python guide.py.
+On Linux, check the tools with python3 linux_guide.py --check and use
+python3 linux_guide.py for the commands below.
 If a tool is missing, tell me which one and link its setup step.
 
 Use --new with a unique lowercase name. Edit only that new film folder.

@@ -12,10 +12,11 @@ Use the launcher for your platform throughout this page. Examples below use Wind
 | --- | --- | --- |
 | Mac | `python3 mac_guide.py` | `python3 mac_guide.py --new my-film` |
 | Windows | `python guide.py` | `python guide.py --new my-film` |
+| Linux | `python3 linux_guide.py` | `python3 linux_guide.py --new my-film` |
 
 The new folder contains a copy of [the two-shot ball scene](../films/starter/film.cpp). Choose a different lowercase name if `my-film` exists.
 
-1. Run the first shot once and save a baseline. On Mac, use `python3 mac_guide.py my-film --shot 1 --out renders/wide.mp4`. On Windows, use `python guide.py my-film --shot 1 --out renders/wide.mp4`.
+1. Run the first shot once and save a baseline. On Mac, use `python3 mac_guide.py my-film --shot 1 --out renders/wide.mp4`. On Windows, use `python guide.py my-film --shot 1 --out renders/wide.mp4`. On Linux, use `python3 linux_guide.py my-film --shot 1 --out renders/wide.mp4`.
 2. Open `films/my-film/film.cpp`. Find the camera line ending in `34);` and change the lens to `50`.
 3. Preview the same shot again with a fresh name, such as `renders/closer.mp4`. The ball should fill more of the screen from the same camera position.
 
@@ -23,7 +24,7 @@ To direct the flight instead, copy the [Alpine source](../films/alpine/film.cpp)
 
 ## Render just what changed
 
-On Mac, replace `python guide.py` with `python3 mac_guide.py`.
+On Mac, replace `python guide.py` with `python3 mac_guide.py`. On Linux, replace it with `python3 linux_guide.py`.
 
 ```sh
 python guide.py --list
@@ -69,6 +70,7 @@ The [starter test](../tests/starter.py) works in a temporary folder. It checks t
 - Mac with a Metal GPU · `python3 tests/starter.py --compare-metal --long`
 - Mac with CPU fallback · `python3 tests/starter.py --long`
 - Windows · `python tests/starter.py --long`
+- Linux · `python3 tests/starter.py --long`
 
 The long test also renders a synthetic 12-shot, 25-second film. The Metal comparison checks both renderers and simulates a shader failure inside the temporary project.
 
