@@ -1,4 +1,4 @@
-"""Build a C++ motion guide on Linux (Arch, CachyOS, ...) with the portable CPU renderer."""
+"""Build a C++ motion guide on Linux (Debian, Ubuntu, Arch, CachyOS, ...) with the portable CPU renderer."""
 import argparse
 from functools import partial
 import hashlib
@@ -16,15 +16,35 @@ import guide
 FLAGS = ["-std=c++17", "-O3", "-pthread", "-I", guide.engine]
 
 
-def distro():
-    # os-release gives a friendly name on Arch, CachyOS, Debian, Fedora and Fedora-likes.
+def os_release():
+    values = {}
     try:
         for line in Path("/etc/os-release").read_text(encoding="utf-8").splitlines():
-            if line.startswith("PRETTY_NAME="):
-                return line.split("=", 1)[1].strip().strip('"')
+            if "=" in line:
+                key, value = line.split("=", 1)
+                values[key.strip()] = value.strip().strip('"')
     except OSError:
         pass
-    return platform.system()
+    return values
+
+
+def distro():
+    # os-release gives a friendly name on Debian, Ubuntu, Arch, CachyOS, Fedora and Fedora-likes.
+    return os_release().get("PRETTY_NAME") or platform.system()
+
+
+def install_hint():
+    release = os_release()
+    family = {release.get("ID", ""), *release.get("ID_LIKE", "").split()}
+    if family & {"debian", "ubuntu"}:
+        return "sudo apt install build-essential python3 ffmpeg"
+    if family & {"fedora", "rhel"}:
+        return "sudo dnf install gcc-c++ python3 ffmpeg"
+    if family & {"suse", "opensuse"}:
+        return "sudo zypper install gcc-c++ python3 ffmpeg"
+    if "arch" in family:
+        return "sudo pacman -S --needed base-devel clang ffmpeg python"
+    return "Install a C++17 compiler, Python 3.9+ and FFmpeg with libx264 and ffprobe."
 
 
 def compiler():
@@ -42,8 +62,7 @@ def compiler():
         command = [path]
         version = sp.check_output([*command, "--version"], text=True).strip()
         return command, version
-    raise RuntimeError("Install a C++17 compiler. On Arch or CachyOS: "
-                       "sudo pacman -S --needed base-devel clang")
+    raise RuntimeError("Install a C++17 compiler. " + install_hint())
 
 
 def check_sources():
@@ -63,11 +82,11 @@ def check():
     sp.run([*cxx, *FLAGS, "-fsyntax-only", guide.films / "starter" / "film.cpp"], check=True)
     for program in ("ffmpeg", "ffprobe"):
         if not shutil.which(program):
-            raise RuntimeError("Cannot find " + program + ". On Arch or CachyOS: sudo pacman -S --needed ffmpeg")
+            raise RuntimeError("Cannot find " + program + ". " + install_hint())
         print(sp.check_output([program, "-version"], text=True).splitlines()[0])
     encoders = sp.check_output(["ffmpeg", "-hide_banner", "-encoders"], text=True)
     if not any(" libx264 " in line for line in encoders.splitlines()):
-        raise RuntimeError("Install an FFmpeg build with the libx264 encoder.")
+        raise RuntimeError("Install an FFmpeg build with the libx264 encoder. " + install_hint())
     print("Tools ready for CPU. Render the starter to verify the pipeline.")
 
 

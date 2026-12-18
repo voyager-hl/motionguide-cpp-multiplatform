@@ -1,7 +1,7 @@
 [![C++ Motion Guide by Chase AI. An orange plane banks over the Alps as the preview moves between the shaded and wireframe renders.](docs/assets/alpine.webp)](films/alpine/film.cpp)
 
 <p align="center">
-  <strong><a href="https://github.com/cth9191/cpp-motion-guide/archive/refs/heads/main.zip">Download ZIP</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://github.com/voyager-hl/cpp-motion-guide/archive/refs/heads/main.zip">Download ZIP</a></strong> &nbsp;·&nbsp;
   <a href="https://www.youtube.com/watch?v=ezoixH2YtUQ">Tutorial</a> &nbsp;·&nbsp;
   <a href="WHITEOUT.md">Prompts</a>
 </p>
@@ -26,10 +26,10 @@ On my Mac, download https://github.com/cth9191/cpp-motion-guide if needed. Run p
 On Windows, download https://github.com/cth9191/cpp-motion-guide if needed. Run python doctor.py, then python guide.py alpine. Ask before installing tools. Open the MP4 and tell me which GPU rendered it.
 ```
 
-**Linux · Arch and CachyOS**
+**Linux · Debian, Ubuntu, Arch and CachyOS**
 
 ```text
-On Linux, download https://github.com/igormuntoreanu/cpp-motion-guide if needed. Run python3 linux_guide.py --check, then python3 linux_guide.py alpine. Ask before installing tools. Open the MP4 and tell me which renderer and export time the JSON beside it reports.
+On Linux, download https://github.com/voyager-hl/cpp-motion-guide if needed. Run python3 linux_guide.py --check, then python3 linux_guide.py alpine. Ask before installing tools. Open the MP4 and tell me which renderer and export time the JSON beside it reports.
 ```
 
 Already have a shot list? [Skip to the prompt for your own film](#direct-your-own-film).
@@ -38,7 +38,7 @@ Already have a shot list? [Skip to the prompt for your own film](#direct-your-ow
 
 ## Run the demo from a terminal
 
-[Download the ZIP](https://github.com/cth9191/cpp-motion-guide/archive/refs/heads/main.zip), extract it and open the folder containing `guide.py` (or the launcher for your platform). Both examples run locally with **no API key, subscription or credits**.
+[Download the ZIP](https://github.com/voyager-hl/cpp-motion-guide/archive/refs/heads/main.zip), extract it and open the folder containing `guide.py` (or the launcher for your platform). Both examples run locally with **no API key, subscription or credits**.
 
 <a name="mac-conversion-prompt"></a>
 
@@ -74,7 +74,7 @@ Windows draws the frames on a Direct3D 11 GPU. For the original four-second ball
 
 ### Linux quick start
 
-**Arch Linux, CachyOS and other distributions** · [Install tools](docs/SETUP.md#linux)
+**Debian, Ubuntu, Arch Linux, CachyOS and other distributions** · [Install tools](docs/SETUP.md#linux)
 
 Open a terminal in the extracted folder and run both lines.
 
@@ -83,7 +83,7 @@ python3 linux_guide.py --check
 python3 linux_guide.py alpine
 ```
 
-Linux builds the portable C++ renderer on the CPU and pipes raw frames to FFmpeg. No GPU SDK is needed. On Arch or CachyOS, install the tools with `sudo pacman -S --needed base-devel clang ffmpeg python`. Look for `CPU (C++ software renderer, 4 workers)` in Terminal. The launcher prefers `clang++`, falls back to `g++`, and honours `CXX`.
+Linux builds the portable C++ renderer on the CPU and pipes raw frames to FFmpeg. No GPU SDK is needed. On Debian or Ubuntu, install the tools with `sudo apt install build-essential python3 ffmpeg`; on Arch or CachyOS use `sudo pacman -S --needed base-devel clang ffmpeg python`. Look for `CPU (C++ software renderer, 4 workers)` in Terminal. The launcher prefers `clang++`, falls back to `g++`, and honours `CXX`.
 
 ### Play the result
 

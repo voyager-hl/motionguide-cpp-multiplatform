@@ -38,6 +38,12 @@ def windows():
     return finish('Run python guide.py starter to test the Windows SDK, GPU, video encoder and playback file together.')
 def linux():
     os_name=text('sh','-c','. /etc/os-release 2>/dev/null && printf %s "$PRETTY_NAME"') or 'Linux'
+    family=text('sh','-c','. /etc/os-release 2>/dev/null && printf "%s %s" "$ID" "$ID_LIKE"').split()
+    if 'arch' in family:install='sudo pacman -S --needed base-devel clang ffmpeg python'
+    elif family and set(family)&{'debian','ubuntu'}:install='sudo apt install build-essential python3 ffmpeg'
+    elif family and set(family)&{'fedora','rhel'}:install='sudo dnf install gcc-c++ python3 ffmpeg'
+    elif family and set(family)&{'suse','opensuse'}:install='sudo zypper install gcc-c++ python3 ffmpeg'
+    else:install='Install a C++17 compiler, Python 3.9+ and FFmpeg with libx264 and ffprobe.'
     report('Linux x64',platform.machine().lower() in ('x86_64','amd64','aarch64','arm64'),'Use a 64-bit Linux system.',os_name+' · '+platform.release()+' · '+platform.machine())
     report('Python 3.9+',sys.version_info>=(3,9),'Use Python 3.9 or newer.',platform.python_version())
     found=None
@@ -45,10 +51,10 @@ def linux():
         if name and shutil.which(name):
             found=name;break
     version=text(found,'--version').splitlines()[0] if found else ''
-    report('C++17 compiler (clang++ or g++)',bool(found),'Install a compiler: sudo pacman -S --needed base-devel clang (Arch, CachyOS).',version)
+    report('C++17 compiler (clang++ or g++)',bool(found),'Install a C++17 compiler: '+install,version)
     encoders=text('ffmpeg','-hide_banner','-encoders')
-    report('FFmpeg with libx264',any(' libx264 ' in line for line in encoders.splitlines()),'Install FFmpeg with libx264: sudo pacman -S --needed ffmpeg (Arch, CachyOS).')
-    report('FFprobe',text('ffprobe','-version').startswith('ffprobe version'),'Install FFmpeg, which supplies FFprobe: sudo pacman -S --needed ffmpeg.')
+    report('FFmpeg with libx264',any(' libx264 ' in line for line in encoders.splitlines()),'Install FFmpeg with libx264: '+install)
+    report('FFprobe',text('ffprobe','-version').startswith('ffprobe version'),'Install FFmpeg, which supplies FFprobe: '+install)
     checksums()
     return finish('Run python3 linux_guide.py starter to test the CPU renderer, video encoder and playback file together.')
 def run():

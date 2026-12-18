@@ -1,6 +1,6 @@
 # Install C++ Motion Guide
 
-[Back to the starter](../README.md) · [Download the ZIP](https://github.com/cth9191/cpp-motion-guide/archive/refs/heads/main.zip) · [Mac](#mac) · [Windows](#windows) · [Linux](#linux) · [Troubleshooting](#troubleshooting)
+[Back to the starter](../README.md) · [Download the ZIP](https://github.com/voyager-hl/cpp-motion-guide/archive/refs/heads/main.zip) · [Mac](#mac) · [Windows](#windows) · [Linux](#linux) · [Troubleshooting](#troubleshooting)
 
 Extract the whole ZIP into a folder you can write to. Keep the `engine` and `films` folders beside the launchers. Review the source before running it. Every platform builds locally. The first run compiles the renderer and the scene. Later edits to a scene reuse the renderer.
 
@@ -90,13 +90,22 @@ Open **`renders\alpine\alpine-guide.mp4`**. Look for the five-second flyby. The 
 
 ## Linux
 
-Use this path for **Arch Linux, CachyOS and other x86-64 distributions**. The portable C++ renderer runs on the CPU and pipes raw frames to FFmpeg. No GPU SDK or driver is needed.
+Use this path for **Debian, Ubuntu, Arch Linux, CachyOS and other x86-64 distributions**. The portable C++ renderer runs on the CPU and pipes raw frames to FFmpeg. No GPU SDK or driver is needed.
 
 ### 1. Install the tools
 
 - **Compiler** · A C++17 compiler: `clang++` or `g++`. The launcher prefers `clang++`, falls back to `g++`, and honours `$CXX`.
 - **Python** · Check `python3 --version`. Use Python 3.9 or newer.
 - **Video** · FFmpeg with `libx264`, plus `ffprobe`.
+
+On **Debian or Ubuntu**, run:
+
+```sh
+sudo apt update
+sudo apt install build-essential python3 ffmpeg
+```
+
+`build-essential` supplies `g++` and `make`; `clang` is optional if you prefer Clang (`sudo apt install clang`). The Debian `ffmpeg` package includes `ffprobe` and `libx264`.
 
 On **Arch Linux or CachyOS**, run:
 
@@ -107,10 +116,9 @@ sudo pacman -S --needed base-devel clang ffmpeg python
 `base-devel` supplies `g++` and `make`; `clang` is optional if you prefer GCC. The Arch `ffmpeg` package already includes `ffprobe` and `libx264`.
 
 <details>
-<summary><strong>Other distributions</strong></summary>
+<summary><strong>Fedora and openSUSE</strong></summary>
 
 ```sh
-sudo apt install build-essential clang ffmpeg python3     # Debian, Ubuntu
 sudo dnf install gcc-c++ clang ffmpeg python3             # Fedora
 sudo zypper install gcc-c++ clang ffmpeg python3          # openSUSE
 ```
@@ -145,7 +153,7 @@ Add `--long` for the synthetic 25-second, 600-frame export.
 
 ## Updating an older copy
 
-Extract the [latest starter](https://github.com/cth9191/cpp-motion-guide/archive/refs/heads/main.zip) into a **fresh folder**. Copy your own film directories into `films/`, keeping the new engine and launchers together. Keep your original folder until you have checked the new export.
+Extract the [latest starter](https://github.com/voyager-hl/cpp-motion-guide/archive/refs/heads/main.zip) into a **fresh folder**. Copy your own film directories into `films/`, keeping the new engine and launchers together. Keep your original folder until you have checked the new export.
 
 The [Windows v1.0.0 archive](https://github.com/cth9191/cpp-motion-guide/releases/download/v1.0.0/cpp-motion-guide.zip) preserves the setup used for the [original benchmark](../BENCHMARK.md). Anyone using a Mac can switch straight to the current download.
 
@@ -160,7 +168,7 @@ The [Windows v1.0.0 archive](https://github.com/cth9191/cpp-motion-guide/release
 | The Windows compiler fails | Check the C++ workload and SDK. Try an **x64 Native Tools Command Prompt**. After a compiler update, rename `.build` to let the next run rebuild it. Keep `films` intact. |
 | Direct3D fails | Check the adapter and driver. Remote sessions and virtual machines can expose different hardware. |
 | FFmpeg fails | Run `ffmpeg -hide_banner -encoders` and look for `libx264`. Check `ffprobe -version` in that same terminal. Try the default encoder. |
-| `linux_guide.py` cannot find a compiler | Install `base-devel` or `clang` on Arch/CachyOS (`sudo pacman -S --needed base-devel clang`), then reopen the terminal and run `python3 linux_guide.py --check`. Set `CXX=/path/to/g++` to force a specific compiler. |
+| `linux_guide.py` cannot find a compiler | Install `build-essential` on Debian/Ubuntu (`sudo apt install build-essential python3 ffmpeg`) or `base-devel` on Arch/CachyOS (`sudo pacman -S --needed base-devel clang ffmpeg python`), then reopen the terminal and run `python3 linux_guide.py --check`. Set `CXX=/path/to/g++` to force a specific compiler. |
 | Linux `--nv` is rejected | `--nv` needs an NVIDIA GPU (`/dev/nvidiactl`) and an FFmpeg build with `h264_nvenc`. Omit `--nv` to encode with `libx264` on the CPU. |
 | Your scene fails | Run `--list`, check your film name, then run the film with `--info`. Use whole positive shot lengths. Keep each camera separate from its target and avoid looking straight up or down. |
 
