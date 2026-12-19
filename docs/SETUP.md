@@ -1,6 +1,6 @@
 # Install C++ Motion Guide
 
-[Back to the starter](../README.md) · [Download the ZIP](https://github.com/voyager-hl/cpp-motion-guide/archive/refs/heads/main.zip) · [Mac](#mac) · [Windows](#windows) · [Linux](#linux) · [Troubleshooting](#troubleshooting)
+[Back to the starter](../README.md) · [Download the ZIP](https://github.com/voyager-hl/motionguide-cpp-multiplatform/archive/refs/heads/main.zip) · [Mac](#mac) · [Windows](#windows) · [Linux](#linux) · [Troubleshooting](#troubleshooting)
 
 Extract the whole ZIP into a folder you can write to. Keep the `engine` and `films` folders beside the launchers. Review the source before running it. Every platform builds locally. The first run compiles the renderer and the scene. Later edits to a scene reuse the renderer.
 
@@ -92,6 +92,8 @@ Open **`renders\alpine\alpine-guide.mp4`**. Look for the five-second flyby. The 
 
 Use this path for **Debian, Ubuntu, Arch Linux, CachyOS and other x86-64 distributions**. The portable C++ renderer runs on the CPU and pipes raw frames to FFmpeg. No GPU SDK or driver is needed.
 
+This fork (`voyager-hl/motionguide-cpp-multiplatform`) carries the Linux and Debian support; see [How Linux / Debian support works](../README.md#how-linux-support-works) for the render pipeline, layer-by-layer changes and verified Debian 13 test results.
+
 ### 1. Install the tools
 
 - **Compiler** · A C++17 compiler: `clang++` or `g++`. The launcher prefers `clang++`, falls back to `g++`, and honours `$CXX`.
@@ -151,9 +153,11 @@ python3 tests/starter.py
 
 Add `--long` for the synthetic 25-second, 600-frame export.
 
+Verified live on Debian 13 (trixie) x86_64: `python3 doctor.py` exits 0, `python3 linux_guide.py --check` exits 0, and `python3 tests/starter.py --long` reports `PASS Linux x86_64`. The 120-frame alpine test rendered at 1920x1080, 24 fps, H.264, `bt709` in about 2.66 seconds on the CPU with 0 credits.
+
 ## Updating an older copy
 
-Extract the [latest starter](https://github.com/voyager-hl/cpp-motion-guide/archive/refs/heads/main.zip) into a **fresh folder**. Copy your own film directories into `films/`, keeping the new engine and launchers together. Keep your original folder until you have checked the new export.
+Extract the [latest starter](https://github.com/voyager-hl/motionguide-cpp-multiplatform/archive/refs/heads/main.zip) into a **fresh folder**. Copy your own film directories into `films/`, keeping the new engine and launchers together. Keep your original folder until you have checked the new export.
 
 The [Windows v1.0.0 archive](https://github.com/cth9191/cpp-motion-guide/releases/download/v1.0.0/cpp-motion-guide.zip) preserves the setup used for the [original benchmark](../BENCHMARK.md). Anyone using a Mac can switch straight to the current download.
 

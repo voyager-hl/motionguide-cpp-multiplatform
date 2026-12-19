@@ -1,7 +1,7 @@
 [![C++ Motion Guide by Chase AI. An orange plane banks over the Alps as the preview moves between the shaded and wireframe renders.](docs/assets/alpine.webp)](films/alpine/film.cpp)
 
 <p align="center">
-  <strong><a href="https://github.com/voyager-hl/cpp-motion-guide/archive/refs/heads/main.zip">Download ZIP</a></strong> &nbsp;·&nbsp;
+  <strong><a href="https://github.com/voyager-hl/motionguide-cpp-multiplatform/archive/refs/heads/main.zip">Download ZIP</a></strong> &nbsp;·&nbsp;
   <a href="https://www.youtube.com/watch?v=ezoixH2YtUQ">Tutorial</a> &nbsp;·&nbsp;
   <a href="WHITEOUT.md">Prompts</a>
 </p>
@@ -29,7 +29,7 @@ On Windows, download https://github.com/cth9191/cpp-motion-guide if needed. Run 
 **Linux · Debian, Ubuntu, Arch and CachyOS**
 
 ```text
-On Linux, download https://github.com/voyager-hl/cpp-motion-guide if needed. Run python3 linux_guide.py --check, then python3 linux_guide.py alpine. Ask before installing tools. Open the MP4 and tell me which renderer and export time the JSON beside it reports.
+On Linux, download https://github.com/voyager-hl/motionguide-cpp-multiplatform if needed. Run python3 linux_guide.py --check, then python3 linux_guide.py alpine. Ask before installing tools. Open the MP4 and tell me which renderer and export time the JSON beside it reports.
 ```
 
 Already have a shot list? [Skip to the prompt for your own film](#direct-your-own-film).
@@ -38,7 +38,7 @@ Already have a shot list? [Skip to the prompt for your own film](#direct-your-ow
 
 ## Run the demo from a terminal
 
-[Download the ZIP](https://github.com/voyager-hl/cpp-motion-guide/archive/refs/heads/main.zip), extract it and open the folder containing `guide.py` (or the launcher for your platform). Both examples run locally with **no API key, subscription or credits**.
+[Download the ZIP](https://github.com/voyager-hl/motionguide-cpp-multiplatform/archive/refs/heads/main.zip), extract it and open the folder containing `guide.py` (or the launcher for your platform). Both examples run locally with **no API key, subscription or credits**.
 
 <a name="mac-conversion-prompt"></a>
 
@@ -93,6 +93,41 @@ Open **`renders/alpine/alpine-guide.mp4`**. The plane banks above the mountains 
 | --- | --- |
 | [`alpine`](films/alpine/film.cpp) · 5 seconds | Follow the plane in one continuous shot. In a [copy](docs/DIRECTING.md#change-one-lens), change `lens` in `fly()` from `38` to `32` to show more of the valley. |
 | [`starter`](films/starter/film.cpp) · 4 seconds | Replace `alpine` with `starter` in the command. Watch the ball cut from a wide shot to a close tracking shot at two seconds. |
+
+<a name="how-linux-support-works"></a>
+
+## How Linux / Debian support works
+
+This fork — [`voyager-hl/motionguide-cpp-multiplatform`](https://github.com/voyager-hl/motionguide-cpp-multiplatform) — adds a portable Linux CPU path to the original C++ Motion Guide. No GPU SDK, Vulkan driver or CUDA toolkit is required.
+
+**Render pipeline on Debian**
+
+```text
+film.cpp + shot → linux_guide.py → g++ -std=c++17 -O3 -pthread
+                → engine/cpu.cpp (software renderer, 4 workers)
+                → raw RGB24 pipe → FFmpeg libx264 → MP4 1920×1080 24 fps
+```
+
+| Layer | Before (`59217c6`) | Added for Debian/Linux |
+| --- | --- | --- |
+| `engine/api.hpp` | `GUIDE_LINK` used MSVC-only `__declspec` | `c38d6a4`: `_WIN32` guard + `__attribute__((visibility("default")))` for GCC/Clang |
+| Renderer | Windows Direct3D / macOS Metal | `engine/cpu.cpp`: portable C++17 multithreaded software renderer (4 workers), no GPU required |
+| Launcher | `guide.py` (Windows) and `mac_guide.py` (macOS) | `linux_guide.py`: compiles engine + film, caches builds, reuses the shared CLI from `guide.py` |
+| Encoder | Platform-specific encoder path | Pipes raw RGB24 frames to system FFmpeg → `libx264`, 24 fps, `bt709` |
+| Distro adaptation | Arch/CachyOS hints and docs (`pacman`) | `ccfb0fc`: distro-aware `install_hint()` with `apt` for Debian/Ubuntu, Debian docs, regenerated `SHA256SUMS.txt` |
+| Tested toolchain | — | `g++ 14.2.0` · Python `3.13.5` · FFmpeg `7.1.6-0+deb13u1` (`libx264` + `ffprobe`) |
+
+**Verified live on Debian 13 (trixie) x86_64**
+
+- [x] `python3 doctor.py` → exit 0, 5 OK checks (compiler, FFmpeg `libx264`, `ffprobe`)
+- [x] `python3 linux_guide.py --check` → exit 0
+- [x] `python3 tests/starter.py --long` → `PASS Linux x86_64`, including the synthetic 600-frame export
+- [x] Alpine render: 120 frames, 1920×1080, H.264, `bt709` → renderer `cpu`, `CPU (C++ software renderer, 4 workers)`, ~2.66 s, 0 credits
+- [x] Optional `--nv` works via `h264_nvenc` on an RTX 4060 Ti; the CPU default needs no GPU
+
+**Performance:** 120 frames at 1920×1080 / 24 fps render in ~2.66 seconds on CPU with 0 credits and 0 GPU-broker VRAM.
+
+**Attribution:** Linux and CachyOS support came from Igor Muntoreanu's commit `2d3e9a3`, cherry-picked as `c38d6a4` with authorship preserved. The fork-specific Debian adaptation is `ccfb0fc`.
 
 <a name="direct-a-scene"></a>
 <a name="mac-prompt-for-your-own-film"></a>
